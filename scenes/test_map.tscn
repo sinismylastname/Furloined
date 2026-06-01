@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://bx1m4lvbnyywx"]
+
+[ext_resource type="PackedScene" uid="uid://dannutxlcu4ve" path="res://scenes/player.tscn" id="1_6ulkd"]
+[ext_resource type="PackedScene" uid="uid://cmsd7frs3wanr" path="res://scenes/test_enemy.tscn" id="2_fn2sa"]
+[ext_resource type="PackedScene" uid="uid://c46lwfpessjuh" path="res://scenes/gleep.tscn" id="3_57l66"]
+[ext_resource type="PackedScene" uid="uid://d0glpn3uo8ml" path="res://scenes/maxwell.tscn" id="4_p21b5"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_iwxtu"]
+
+[sub_resource type="Gradient" id="Gradient_fn2sa"]
+offsets = PackedFloat32Array(0.21436651, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_57l66"]
+gradient = SubResource("Gradient_fn2sa")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p21b5"]
+emission_enabled = true
+normal_enabled = true
+normal_texture = SubResource("GradientTexture1D_57l66")
+
+[sub_resource type="Gradient" id="Gradient_6ulkd"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.8901961, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fn2sa"]
+gradient = SubResource("Gradient_6ulkd")
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_57l66"]
+panorama = SubResource("GradientTexture1D_fn2sa")
+
+[sub_resource type="Sky" id="Sky_p21b5"]
+sky_material = SubResource("PanoramaSkyMaterial_57l66")
+
+[sub_resource type="Environment" id="Environment_bdpbv"]
+background_mode = 2
+background_energy_multiplier = 0.72
+sky = SubResource("Sky_p21b5")
+ambient_light_color = Color(0.54656905, 0.54656905, 0.54656905, 1)
+
+[node name="test_map" type="Node3D" unique_id=875579248]
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=1692310772]
+transform = Transform3D(53.896263, 0, 0, 0, 0.57519346, 0, 0, 0, 66.11167, 0, 0, 0)
+use_collision = true
+mesh = SubResource("BoxMesh_iwxtu")
+material = SubResource("StandardMaterial3D_p21b5")
+
+[node name="Player" parent="." unique_id=366903074 groups=["Player"] instance=ExtResource("1_6ulkd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3720386, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=178635673]
+environment = SubResource("Environment_bdpbv")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1231174332]
+transform = Transform3D(2.999202, 0, 0, 0, 1, 0, 0, 0, 2.5593166, 7.205862, 0.51059437, 8.523484)
+use_collision = true
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="." unique_id=1177801088]
+transform = Transform3D(53.896263, 0, 0, 0, 0.57519346, 0, 0, 0, 66.11167, 0, 0, 71.13451)
+use_collision = true
+mesh = SubResource("BoxMesh_iwxtu")
+
+[node name="CSGMesh3D3" type="CSGMesh3D" parent="." unique_id=803739355]
+transform = Transform3D(53.896263, 0, 0, 0, 0.57519346, 0, 0, 0, 66.11167, -58.40349, 0, 0.1751175)
+use_collision = true
+mesh = SubResource("BoxMesh_iwxtu")
+
+[node name="CSGMesh3D4" type="CSGMesh3D" parent="." unique_id=388433647]
+transform = Transform3D(53.896263, 0, 0, 0, 0.051391393, -65.84727, 0, 0.5728931, 5.9068317, 0, 0, -27.257095)
+use_collision = true
+mesh = SubResource("BoxMesh_iwxtu")
+
+[node name="CSGMesh3D5" type="CSGMesh3D" parent="." unique_id=1441210271]
+transform = Transform3D(6.1551285, -0.50885564, -3.5360117, -6.497142e-09, 0.046797592, -40.411865, 27.241514, 0.11497423, 0.79895, -36.39537, 5.0544014, 39.72097)
+use_collision = true
+mesh = SubResource("BoxMesh_iwxtu")
+
+[node name="CSGMesh3D6" type="CSGMesh3D" parent="." unique_id=1105742871]
+transform = Transform3D(-7.457856, -0.50273865, -3.4935038, -1.9458149e-08, 0.04679759, -40.411842, 26.914047, -0.13930841, -0.9680466, -20.318077, 5.0544014, 63.16166)
+use_collision = true
+mesh = SubResource("BoxMesh_iwxtu")
+
+[node name="CSGMesh3D7" type="CSGMesh3D" parent="." unique_id=1921315119]
+transform = Transform3D(6.1551285, -0.50885564, -3.5360117, -6.497142e-09, 0.046797592, -40.411865, 27.241514, 0.11497423, 0.79895, -36.39537, 5.0544014, 87.66363)
+use_collision = true
+mesh = SubResource("BoxMesh_iwxtu")
+
+[node name="CSGMesh3D8" type="CSGMesh3D" parent="." unique_id=1488892110]
+transform = Transform3D(-7.457856, -0.50273865, -3.4935038, -1.9458149e-08, 0.04679759, -40.411842, 26.914047, -0.13930841, -0.9680466, -20.318077, 5.0544014, 111.10432)
+use_collision = true
+mesh = SubResource("BoxMesh_iwxtu")
+
+[node name="CSGMesh3D9" type="CSGMesh3D" parent="." unique_id=1581738834]
+transform = Transform3D(-0.65638953, 0.027875211, 11.571098, -54.82858, 0.35570717, -0.4175001, 41.420555, 0.47129303, -0.3692802, 10.440903, 22.132069, -18.158958)
+use_collision = true
+mesh = SubResource("BoxMesh_iwxtu")
+
+[node name="testEnemy" parent="." unique_id=1524990822 instance=ExtResource("2_fn2sa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6044216, 16.09233)
+
+[node name="testEnemy2" parent="." unique_id=1464980892 instance=ExtResource("2_fn2sa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.205637, 1.6044216, 6.241722)
+
+[node name="testEnemy3" parent="." unique_id=2142830953 instance=ExtResource("2_fn2sa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.205637, 1.6044216, 15.256992)
+
+[node name="Cat" parent="." unique_id=886628558 instance=ExtResource("3_57l66")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5892487, 2.2966776)
+
+[node name="Cat2" parent="." unique_id=532598825 instance=ExtResource("4_p21b5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5441256, 2.7109756, 9.853533)

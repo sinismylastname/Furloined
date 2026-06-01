@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cmsd7frs3wanr"]
+
+[ext_resource type="Script" uid="uid://c2po14a4ncyh8" path="res://scripts/test_enemy.gd" id="1_h17bh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h17bh"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_mkyue"]
+material = SubResource("StandardMaterial3D_h17bh")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fpxyv"]
+
+[node name="testEnemy" type="CharacterBody3D" unique_id=1524990822]
+script = ExtResource("1_h17bh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1803841951]
+mesh = SubResource("CapsuleMesh_mkyue")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=6993602]
+shape = SubResource("CapsuleShape3D_fpxyv")

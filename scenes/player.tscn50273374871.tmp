@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dannutxlcu4ve"]
+
+[ext_resource type="Script" uid="uid://dtw2353vlho17" path="res://scripts/player.gd" id="1_3vyb7"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g2els"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qhqgy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3vyb7"]
+size = Vector3(2, 2, 1)
+
+[node name="Player" type="CharacterBody3D" unique_id=366903074]
+script = ExtResource("1_3vyb7")
+
+[node name="Hitbox" type="CollisionShape3D" parent="." unique_id=459212031]
+shape = SubResource("CapsuleShape3D_g2els")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=871884988]
+mesh = SubResource("CapsuleMesh_qhqgy")
+
+[node name="Camera" type="Camera3D" parent="." unique_id=1885621393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.673295, 0)
+fov = 90.0
+
+[node name="DashCooldown" type="Timer" parent="." unique_id=2100643423]
+one_shot = true
+
+[node name="DashLength" type="Timer" parent="." unique_id=1750510613]
+wait_time = 0.3
+one_shot = true
+
+[node name="WallrunHitbox" type="ShapeCast3D" parent="." unique_id=1294706143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0064902, 0)
+shape = SubResource("BoxShape3D_3vyb7")
+
+[node name="WallrunTimer" type="Timer" parent="." unique_id=1069969714]
+one_shot = true

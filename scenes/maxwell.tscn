@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://d0glpn3uo8ml"]
+
+[ext_resource type="Script" uid="uid://byg1gud1x4cfl" path="res://scripts/cat.gd" id="1_44tlc"]
+[ext_resource type="PackedScene" uid="uid://cp45lu3r3koj2" path="res://assets/models/maxwell.fbx" id="2_44tlc"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pfoj7"]
+
+[node name="Cat" type="Area3D" unique_id=886628558]
+script = ExtResource("1_44tlc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=209991974]
+shape = SubResource("SphereShape3D_pfoj7")
+
+[node name="maxwell" parent="." unique_id=1235739371 instance=ExtResource("2_44tlc")]
+transform = Transform3D(-1.1588637e-07, 0, 2.4148436, 0, 2.2364254, 0, -2.6511712, 0, -1.0555616e-07, -0.025618732, -0.3198095, -0.06814307)

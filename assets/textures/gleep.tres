@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b8nhbtwvb58r7"]
+
+[ext_resource type="Texture2D" uid="uid://tlvj6lbuw8wd" path="res://assets/textures/glorp_skin.png" id="1_o0aik"]
+
+[resource]
+albedo_texture = ExtResource("1_o0aik")

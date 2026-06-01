@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c46lwfpessjuh"]
+
+[ext_resource type="Script" uid="uid://byg1gud1x4cfl" path="res://scripts/cat.gd" id="1_myi5k"]
+[ext_resource type="PackedScene" uid="uid://5uioqf0d476e" path="res://assets/models/glorp.fbx" id="2_se5fe"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pfoj7"]
+
+[node name="Cat" type="Area3D" unique_id=886628558]
+script = ExtResource("1_myi5k")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=209991974]
+shape = SubResource("SphereShape3D_pfoj7")
+
+[node name="glorp" parent="." unique_id=1369446666 instance=ExtResource("2_se5fe")]
+transform = Transform3D(0.58116186, 0, 0, 0, 0.4085502, 0, 0, 0, 0.4674188, -0.03841275, 0.2912653, -0.3850218)
